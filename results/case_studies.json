@@ -1,0 +1,233 @@
+{
+ "case1_true_positive": {
+  "window": 155,
+  "evidence": {
+   "window_id": 155,
+   "detected": true,
+   "detection_prob": 0.999,
+   "top_candidates": [
+    {
+     "node": "N09",
+     "prob": 0.97,
+     "anomaly": 0.617,
+     "kpi_shift_sigma": {
+      "rx_power": -0.3,
+      "osnr": -1.0,
+      "log_ber": 1.2,
+      "laser_bias": 5.3
+     },
+     "onset_minute": 15,
+     "logs": []
+    },
+    {
+     "node": "N07",
+     "prob": 0.025,
+     "anomaly": 0.347,
+     "kpi_shift_sigma": {
+      "rx_power": 0.9,
+      "osnr": -1.5,
+      "log_ber": 1.5,
+      "laser_bias": 0.9
+     },
+     "onset_minute": null,
+     "logs": [
+      "LOS detected on port <*>"
+     ]
+    },
+    {
+     "node": "N10",
+     "prob": 0.003,
+     "anomaly": 0.355,
+     "kpi_shift_sigma": {
+      "rx_power": 0.5,
+      "osnr": -2.7,
+      "log_ber": 2.3,
+      "laser_bias": 0.2
+     },
+     "onset_minute": 22,
+     "logs": []
+    }
+   ],
+   "predicted_fault_type": "laser_drift",
+   "causal_path": [
+    {
+     "src": "N09",
+     "dst": "N11",
+     "weight": 0.75
+    },
+    {
+     "src": "N11",
+     "dst": "N12",
+     "weight": 0.43
+    }
+   ],
+   "counter_evidence": [
+    "no alarm/log evidence at N09"
+   ],
+   "confidence": 0.97,
+   "abstain": false,
+   "allowed_nodes": [
+    "N07",
+    "N09",
+    "N10",
+    "N11",
+    "N12"
+   ]
+  }
+ },
+ "case2_abstention": {
+  "window": 872,
+  "evidence": {
+   "window_id": 872,
+   "detected": true,
+   "detection_prob": 0.867,
+   "top_candidates": [
+    {
+     "node": "N13",
+     "prob": 0.507,
+     "anomaly": 0.078,
+     "kpi_shift_sigma": {
+      "rx_power": -0.6,
+      "osnr": -0.8,
+      "log_ber": 0.4,
+      "laser_bias": 3.9
+     },
+     "onset_minute": 11,
+     "logs": [
+      "Fan speed notice rack <*>"
+     ]
+    },
+    {
+     "node": "N10",
+     "prob": 0.481,
+     "anomaly": 0.889,
+     "kpi_shift_sigma": {
+      "rx_power": 0.8,
+      "osnr": -0.4,
+      "log_ber": 4.8,
+      "laser_bias": -1.3
+     },
+     "onset_minute": 13,
+     "logs": []
+    },
+    {
+     "node": "N08",
+     "prob": 0.006,
+     "anomaly": 0.025,
+     "kpi_shift_sigma": {
+      "rx_power": -2.0,
+      "osnr": 0.9,
+      "log_ber": 1.4,
+      "laser_bias": -1.0
+     },
+     "onset_minute": null,
+     "logs": []
+    }
+   ],
+   "predicted_fault_type": "laser_drift",
+   "causal_path": [],
+   "counter_evidence": [
+    "larger KPI deviation observed at N10 than at N13",
+    "runner-up N10 is close (margin 0.03)"
+   ],
+   "confidence": 0.507,
+   "abstain": true,
+   "allowed_nodes": [
+    "N08",
+    "N10",
+    "N13"
+   ]
+  }
+ },
+ "case3_overconfident_error": {
+  "window": 196,
+  "evidence": {
+   "window_id": 196,
+   "detected": true,
+   "detection_prob": 1.0,
+   "top_candidates": [
+    {
+     "node": "N09",
+     "prob": 0.985,
+     "anomaly": 0.465,
+     "kpi_shift_sigma": {
+      "rx_power": -2.0,
+      "osnr": -0.7,
+      "log_ber": 1.6,
+      "laser_bias": 0.3
+     },
+     "onset_minute": 16,
+     "logs": [
+      "NTP sync completed offset <*> ms"
+     ]
+    },
+    {
+     "node": "N10",
+     "prob": 0.012,
+     "anomaly": 0.449,
+     "kpi_shift_sigma": {
+      "rx_power": -2.0,
+      "osnr": -0.1,
+      "log_ber": 2.4,
+      "laser_bias": -0.4
+     },
+     "onset_minute": 23,
+     "logs": []
+    },
+    {
+     "node": "N05",
+     "prob": 0.002,
+     "anomaly": 0.999,
+     "kpi_shift_sigma": {
+      "rx_power": -1.5,
+      "osnr": 0.4,
+      "log_ber": 1.6,
+      "laser_bias": 1.0
+     },
+     "onset_minute": 13,
+     "logs": [
+      "Link degraded alarm on interface <*>",
+      "Pre-FEC BER threshold crossed on channel <*>"
+     ]
+    }
+   ],
+   "predicted_fault_type": "connector_loss",
+   "causal_path": [
+    {
+     "src": "N09",
+     "dst": "N11",
+     "weight": 0.58
+    },
+    {
+     "src": "N11",
+     "dst": "N10",
+     "weight": 0.66
+    },
+    {
+     "src": "N10",
+     "dst": "N06",
+     "weight": 0.9
+    },
+    {
+     "src": "N06",
+     "dst": "N05",
+     "weight": 0.35
+    }
+   ],
+   "counter_evidence": [
+    "N08 may be an upstream cause of N09 (edge weight 0.54)",
+    "N11 may be an upstream cause of N09 (edge weight 0.32)",
+    "larger KPI deviation observed at N06, N07, N08 than at N09"
+   ],
+   "confidence": 0.985,
+   "abstain": false,
+   "allowed_nodes": [
+    "N05",
+    "N06",
+    "N09",
+    "N10",
+    "N11"
+   ]
+  }
+ }
+}

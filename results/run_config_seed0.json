@@ -1,0 +1,18 @@
+{
+ "T": 0.9493670886075949,
+ "tau": 0.35815142156300545,
+ "det_thr": 0.7628670693632155,
+ "counts": {
+  "train": 480,
+  "val": 120,
+  "test_chrono": 200,
+  "test_topo": 400
+ },
+ "incidents": {
+  "train": 291,
+  "val": 73,
+  "test_chrono": 108,
+  "test_topo": 252
+ },
+ "llm_backend": "template"
+}
